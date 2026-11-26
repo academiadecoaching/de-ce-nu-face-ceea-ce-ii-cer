@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>De ce nu face ceea ce îi cer? — Academia de Coaching</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;background:#f2f6fa;color:#172b3c;font:16px/1.6 system-ui,sans-serif}main{max-width:820px;margin:auto;padding:32px 20px 56px}header{margin-bottom:26px}.brand{color:#245577;font-weight:700}h1,h2{line-height:1.22}h1{font-size:clamp(1.85rem,6vw,2.75rem);margin:.35em 0}h2{font-size:1.28rem;margin:1.35em 0 .4em}.meta{color:#425b70}fieldset,article{min-width:0;background:white;border:1px solid #cfdae5;border-radius:14px;padding:20px 24px;margin:0 0 24px}legend{font-weight:750;color:#234f72;padding:0 8px}label{display:block;font-weight:600;margin:0 0 5px}textarea{display:block;width:100%;resize:vertical;min-height:75px;padding:9px 10px;border:1px solid #8095a6;border-radius:7px;background:#fff;color:inherit;font:inherit;margin-bottom:17px}textarea:last-child{margin-bottom:0}[aria-invalid=true]{border:2px solid #a32629}:focus-visible{outline:3px solid #1578a6;outline-offset:3px}button{cursor:pointer;border:1px solid #245577;border-radius:8px;background:#245577;color:#fff;padding:10px 16px;font:inherit;font-weight:700;min-height:44px}.secondary{background:white;color:#245577}.actions{display:flex;flex-wrap:wrap;gap:10px}.error{color:#a32629;font-weight:700}article{overflow-wrap:anywhere}article p{white-space:pre-wrap;margin:.65em 0}.space{border-bottom:1px solid #9aabb8;height:1.4em;margin-bottom:.7em}.reflection{break-inside:avoid}#result h1{font-size:clamp(1.5rem,5vw,2.2rem)}
+@media(max-width:480px){main{padding:22px 14px 40px}fieldset,article{padding:13px 14px}.actions button{width:100%}}
+@page{size:A4;margin:17mm 18mm}
+@media print{*:focus-visible{outline:none!important}body{background:#fff;color:#111;font:11pt/1.43 Arial,sans-serif}main{max-width:none;padding:0}main>header,form,.screen{display:none!important}article{border:0;margin:0;padding:0}#result h1{font-size:20pt;margin:0 0 12pt}h2{color:#234f72;font-size:13pt;break-after:avoid;margin:12pt 0 4pt}p{widows:2;orphans:2}}
+</style></head><body><main>
+<header><div class="brand">Academia de Coaching · Leadership Master Coach</div><h1 id="title" tabindex="-1"></h1><p class="meta" id="meta"></p><p id="instruction"></p><p>Academia nu colectează răspunsurile. Toate câmpurile sunt obligatorii.</p></header>
+<form id="form" autocomplete="off" novalidate><div id="fields"></div><p id="error" class="error" role="alert" hidden></p><button>Generează rezultatul</button></form>
+<section id="result" hidden><div class="screen"><div class="actions"><button id="word" type="button">Descarcă Word</button><button id="pdf" type="button" aria-describedby="print-help">Salvează PDF</button><button class="secondary" id="back" type="button">Revino la răspunsuri</button></div><p id="print-help">Pentru PDF, alege „Salvare ca PDF” în dialogul de imprimare, dacă opțiunea este disponibilă.</p></div><article id="document"></article></section>
+</main>
+<script>
+"use strict";
+const source = {"title":"12. De ce nu face ceea ce îi cer?","meta":"Capitolul 6 – Motivarea și responsabilizarea | 20–25 minute | Individual | Word și PDF","instruction":"Alege o situație concretă, repetitivă, cu o persoană de la care aștepți să realizeze o sarcină. Păstrează aceeași situație în toate secțiunile. Completează afirmațiile cu propriile cuvinte. Dacă nu cunoști o informație despre cealaltă persoană, precizează că nu ai clarificat-o încă. Răspunsurile sunt procesate local; salvează rezultatul înainte de a închide pagina.","groups":[{"title":"Situația actuală","items":[{"id":"R01","label":"Persoana la care mă gândesc este…"},{"id":"R02","label":"Ceea ce îmi doresc să facă această persoană este…"},{"id":"R03","label":"În realitate, această persoană…"},{"id":"R04","label":"Atunci când se întâmplă acest lucru, eu reacționez prin…"}]},{"title":"Motivația","items":[{"id":"R05","label":"Pentru mine este important ca această persoană să realizeze această sarcină pentru că…"},{"id":"R06","label":"Din ceea ce mi-a comunicat această persoană, pentru ea este important…"},{"id":"R07","label":"Beneficiile pe care cred că le-ar putea obține prin realizarea acestei sarcini sunt…"},{"id":"R08","label":"Ceea ce am nevoie să clarific cu această persoană despre motivația ei este…"}]},{"title":"Autodeterminarea","items":[{"id":"R09","label":"Modul în care îi comunic ceea ce aștept de la ea este…"},{"id":"R10","label":"Din discuțiile noastre, știu că această persoană înțelege și acceptă obiectivul astfel…"},{"id":"R11","label":"Libertatea pe care i-o ofer în alegerea modului de realizare a sarcinii constă în…"},{"id":"R12","label":"Modul în care reacționez atunci când propune o soluție diferită de a mea este…"},{"id":"R13","label":"Pentru a-i susține inițiativa, aș putea să…"}]},{"title":"Acțiunea","items":[{"id":"R14","label":"Competențele și resursele de care dispune această persoană sunt…"},{"id":"R15","label":"Competențele și resursele de care ar mai putea avea nevoie sunt…"},{"id":"R16","label":"Obstacolele concrete pe care le-am identificat în realizarea sarcinii sunt…"},{"id":"R17","label":"Primul pas realizabil pe care i l-aș putea propune este…"}]},{"title":"Delegarea","items":[{"id":"R18","label":"Responsabilitatea pe care doresc să i-o încredințez este…"},{"id":"R19","label":"Rezultatul concret pe care îl aștept este…"},{"id":"R20","label":"Deciziile pe care această persoană le poate lua independent sunt…"},{"id":"R21","label":"Autoritatea, resursele și sprijinul pe care i le pot oferi sunt…"},{"id":"R22","label":"Ceea ce continui să controlez sau să fac în locul acestei persoane este…"},{"id":"R23","label":"Ceea ce aleg să schimb în modul meu de delegare este…"}],"hint":"Gândește-te la responsabilitatea pe care o poți încredința legitim acestei persoane, în cadrul relației voastre."},{"title":"Responsabilizarea","items":[{"id":"R24","label":"Termenul pe care aș dori să îl propun pentru obținerea rezultatului este…"},{"id":"R25","label":"Modul în care propun să verificăm rezultatul este…"},{"id":"R26","label":"Responsabilitatea pe care mi-o asum eu în această colaborare este…"}],"hint":"Imaginează-ți o conversație în care propui un termen și o modalitate de verificare, fără să presupui că persoana le-a acceptat deja."}],"result":["Cum susțin motivația, autonomia și responsabilitatea celuilalt","Situația mea actuală","Înainte de a interveni, este util să separăm comportamentul observabil de explicațiile pe care i le atribuim. O sarcină neîndeplinită nu demonstrează, prin ea însăși, lipsa motivației sau a responsabilității.","Persoana la care mă gândesc este [R01]. Ceea ce îmi doresc să facă este [R02]. În realitate, această persoană [R03]. Atunci când se întâmplă acest lucru, eu reacționez prin [R04].","Motivația","Motivația este ceea ce determină omul să inițieze, să susțină și să orienteze o acțiune. Nevoile de siguranță, apartenență, stimă sau împlinire pot influența ceea ce consideră important. Motivația nu este identică pentru toți oamenii. O abordare sănătoasă presupune să clarificăm ce contează pentru persoană și să explorăm legătura dintre sarcină și beneficiile relevante pentru ea. Dacă presupunem că ceilalți sunt motivați de aceleași lucruri ca noi sau apelăm exclusiv la presiune, putem obține executarea temporară a sarcinii, fără implicare durabilă. Înțelegerea motivației nu înseamnă că putem garanta disponibilitatea celuilalt de a acționa.","Pentru mine este important ca această persoană să realizeze sarcina pentru că [R05]. Din ceea ce mi-a comunicat, pentru ea este important [R06]. Beneficiile pe care cred că le-ar putea obține sunt [R07]. Ceea ce am nevoie să clarific despre motivația ei este [R08].","Autodeterminarea","Autodeterminarea reprezintă capacitatea unei persoane de a face alegeri și de a acționa din proprie voință, în acord cu valorile și obiectivele personale. Este susținută atunci când persoana înțelege obiectivul, are libertatea de a alege modul în care îl realizează și dispune de competențele necesare. Liderul stabilește cadrul, clarifică limitele și oferă autonomie în interiorul acestora. Controlul excesiv, impunerea soluțiilor și respingerea repetată a inițiativelor pot reduce încrederea persoanei în propriile capacități. În timp, aceasta poate ajunge să aștepte permanent instrucțiuni și confirmări, chiar și atunci când ar putea acționa independent. Autonomia nu înseamnă absența limitelor sau a responsabilității.","Modul în care îi comunic așteptările este [R09]. Din discuțiile noastre, ceea ce știu despre înțelegerea și acceptarea obiectivului este [R10]. Libertatea pe care i-o ofer constă în [R11]. Modul în care reacționez la o soluție diferită este [R12]. Pentru a-i susține inițiativa, aș putea să [R13].","Acțiunea","Acțiunea este transformarea intențiilor și obiectivelor în comportamente concrete, orientate spre un rezultat. O persoană poate dori să realizeze o sarcină și totuși să nu acționeze dacă nu știe ce are de făcut, nu are competențele sau resursele necesare ori întâmpină obstacole. O abordare sănătoasă clarifică sarcina, verifică resursele și identifică un prim pas realizabil. Presiunea suplimentară nu rezolvă lipsa accesului la informații sau a competențelor. În schimb, eliminarea obstacolelor și sprijinul adecvat pot facilita acțiunea, fără a prelua responsabilitatea persoanei.","Competențele și resursele disponibile sunt [R14]. Cele de care ar mai putea avea nevoie sunt [R15]. Obstacolele concrete identificate sunt [R16]. Primul pas realizabil pe care i l-aș putea propune este [R17].","Delegarea","Delegarea este transferul unei sarcini împreună cu autoritatea și resursele necesare realizării ei. O delegare sănătoasă clarifică rezultatul, limitele decizionale, resursele și sprijinul disponibil. Persoana poate alege metoda în limitele convenite, iar liderul urmărește rezultatul fără să controleze inutil fiecare etapă. Dacă transferăm sarcina, dar păstrăm toate deciziile sau intervenim imediat în locul persoanei, îi putem limita inițiativa și crea dependență. La extrema opusă, transferul unei sarcini fără resurse, claritate sau sprijin poate produce blocaje. Delegarea nu înseamnă abandonarea responsabilității liderului pentru cadrul de lucru.","Responsabilitatea pe care doresc să i-o încredințez este [R18]. Rezultatul pe care îl aștept este [R19]. Deciziile pe care le poate lua independent sunt [R20]. Autoritatea, resursele și sprijinul pe care i le pot oferi sunt [R21]. Ceea ce continui să controlez sau să fac în locul ei este [R22]. Ceea ce aleg să schimb în modul meu de delegare este [R23].","Responsabilizarea","Responsabilizarea este procesul prin care o persoană își asumă acțiunile, rezultatele și consecințele acestora. Un angajament sănătos presupune clarificarea rezultatului, a termenului, a criteriilor de verificare și a responsabilităților fiecăruia. Persoana trebuie să aibă ocazia să clarifice ce poate și ce își asumă. A impune un angajament sau a salva repetat persoana de consecințele propriilor alegeri poate întreține neasumarea. Responsabilizarea nu înseamnă pedepsire sau control permanent, ci urmărirea acordurilor și discutarea consecințelor în limitele rolurilor și ale cadrului stabilit.","Termenul pe care doresc să îl propun este [R24]. Modul în care propun să verificăm rezultatul este [R25]. Responsabilitatea pe care mi-o asum este [R26].","Conversația pe care o propun","Rezultatul pe care îmi doresc să îl obținem este [R19]. Propun ca termen [R24].","Cum propui să procedezi?","De ce ai nevoie pentru a reuși?","Ce îți asumi concret și până când?","Propun să verificăm rezultatul astfel: [R25]. Cum vezi această propunere?","Eu îmi asum [R26].","Momentul de conștientizare","Ce comportamente ale mele ar putea contribui la lipsa de inițiativă sau de responsabilitate a celeilalte persoane?","Câtă autonomie îi ofer în realitate persoanei de la care aștept să acționeze independent?","Autocoaching","Cum îmi doresc să funcționeze această colaborare?","________________________________________________________________","Ce comportamente ale mele susțin deja autonomia celeilalte persoane?","________________________________________________________________","Ce comportamente aleg să schimb?","________________________________________________________________","Ce responsabilități am nevoie să las celeilalte persoane?","________________________________________________________________","Ce disconfort va trebui să gestionez atunci când nu mai controlez fiecare etapă?","________________________________________________________________","Ce voi face dacă persoana nu își asumă responsabilitatea?","________________________________________________________________","Care este primul pas concret pe care îl voi face?","________________________________________________________________","Cum și când voi evalua schimbarea?","________________________________________________________________","Concluzie","Nu poți decide în locul altui om ce să își dorească. Poți însă crea condițiile în care acesta să înțeleagă obiectivul, să își dezvolte motivația, să aleagă să acționeze și să își asume responsabilitatea. Un lider eficient nu urmărește doar ca oamenii să facă ceea ce li se cere, ci și să devină capabili să acționeze autonom și responsabil."]};
+const get = id => document.getElementById(id);
+const make = (tag, value) => {
+  const node = document.createElement(tag);
+  if (value !== undefined) node.textContent = value;
+  return node;
+};
+get("title").textContent = source.title;
+get("meta").textContent = source.meta;
+get("instruction").textContent = source.instruction;
+const controls = [];
+for (const group of source.groups) {
+  const groupNode = make("fieldset");
+  groupNode.append(make("legend", group.title));
+  if (group.hint) groupNode.append(make("p", group.hint));
+  for (const item of group.items) {
+    const label = make("label", item.label);
+    const box = make("textarea");
+    label.htmlFor = box.id = item.id;
+    box.name = item.id;
+    box.rows = 2;
+    box.required = true;
+    box.addEventListener("input", () => box.removeAttribute("aria-invalid"));
+    controls.push(box);
+    groupNode.append(label, box);
+  }
+  get("fields").append(groupNode);
+}
+
+const headings = new Set(["Situația mea actuală", "Motivația", "Autodeterminarea", "Acțiunea", "Delegarea", "Responsabilizarea", "Conversația pe care o propun", "Momentul de conștientizare", "Autocoaching", "Concluzie"]);
+const editorial = [
+  ["Modul în care îi comunic așteptările este [R09].", "Îmi descriu astfel modul în care îi comunic așteptările: «[R09]»."],
+  ["Din discuțiile noastre, ceea ce știu despre înțelegerea și acceptarea obiectivului este [R10].", "Din discuțiile noastre, acestea sunt lucrurile pe care le știu despre înțelegerea și acceptarea obiectivului: «[R10]»."],
+  ["Modul în care reacționez la o soluție diferită este [R12].", "Îmi descriu reacția la o soluție diferită astfel: «[R12]»."],
+  ["Termenul pe care doresc să îl propun este [R24].", "Pentru termen, propun următoarea variantă: «[R24]»."],
+  ["Propun ca termen [R24].", "Pentru termen, propun următoarea variantă: «[R24]»."],
+  ["Modul în care propun să verificăm rezultatul este [R25].", "Propun următoarea modalitate de verificare: «[R25]»."]
+];
+function interpolate(line, values) {
+  for (const [original, edited] of editorial) line = line.replace(original, edited);
+  return line.replace(/\[(R\d\d)\](\.?)/g, (marker, id, period, offset) => {
+    let answer = values[id].trim();
+    const prev = line.slice(0, offset);
+    if (prev.endsWith("să ")) answer = answer.replace(/^să\s+/iu, "");
+    if (prev.endsWith("prin ")) answer = answer.replace(/^prin\s+/iu, "");
+    if (prev.endsWith("pentru că ")) answer = answer.replace(/^pentru că\s+/iu, "");
+    if (prev.endsWith("«")) return answer.replace(/\.$/u, "");
+    if (period && /[.!?…]$/u.test(answer)) return answer;
+    return answer + period;
+  });
+}
+function report(values) {
+  return source.result.map((line, index) => ({
+    kind: index === 0 ? "title" : headings.has(line) ? "heading" : /^_{5,}$/.test(line) ? "space" : "body",
+    value: interpolate(line, values)
+  }));
+}
+function renderReport(blocks) {
+  const doc = get("document");
+  doc.replaceChildren();
+  for (const [index, block] of blocks.entries()) {
+    if (block.kind === "space") continue;
+    const node = make({title:"h1",heading:"h2",body:"p"}[block.kind], block.value);
+    if (block.kind === "title") node.tabIndex = -1;
+    if (blocks[index + 1]?.kind === "space") {
+      const group = make("div");
+      group.className = "reflection";
+      const space = make("div");
+      space.className = "space";
+      space.setAttribute("aria-hidden", "true");
+      group.append(node, space);
+      doc.append(group);
+    } else doc.append(node);
+  }
+}
+let currentReport = [];
+get("form").addEventListener("submit", event => {
+  event.preventDefault();
+  const blank = controls.filter(control => !control.value.trim());
+  for (const control of controls) {
+    if (blank.includes(control)) control.setAttribute("aria-invalid", "true");
+    else control.removeAttribute("aria-invalid");
+  }
+  get("error").hidden = !blank.length;
+  if (blank.length) {
+    get("error").textContent = "Completează toate afirmațiile. Mai ai " + blank.length + " de completat.";
+    blank[0].focus();
+    return;
+  }
+  const values = Object.fromEntries(controls.map(control => [control.id, control.value]));
+  currentReport = report(values);
+  renderReport(currentReport);
+  get("form").hidden = true;
+  get("result").hidden = false;
+  document.querySelector("main > header").hidden = true;
+  window.scrollTo(0, 0);
+  get("document").querySelector("h1").focus({preventScroll:true});
+});
+get("back").addEventListener("click", () => {
+  get("result").hidden = true;
+  get("form").hidden = false;
+  document.querySelector("main > header").hidden = false;
+  get("title").focus();
+});
+
+const xml = value => value.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&apos;"})[char]);
+const ns = "http://schemas.openxmlformats.org/wordprocessingml/2006/main";
+const relationships = "http://schemas.openxmlformats.org/package/2006/relationships";
+const office = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
+const xmlHeader = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
+function wordParagraph(block, keepNext) {
+  const style = {title:"Title",heading:"Heading1",space:"Reflection",body:"Normal"}[block.kind];
+  const content = block.value.split(/\r?\n/).map(line =>
+    '<w:t xml:space="preserve">' + xml(line) + '</w:t>').join('<w:br/>');
+  return '<w:p><w:pPr><w:pStyle w:val="' + style + '"/>' + (keepNext ? '<w:keepNext/>' : '') +
+    '</w:pPr><w:r>' + (block.kind === "space" ? '<w:t xml:space="preserve"> </w:t>' : content) + '</w:r></w:p>';
+}
+function wordFile(blocks) {
+  const styles = '<w:styles xmlns:w="' + ns + '">' +
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:pPr><w:widowControl/><w:spacing w:after="135" w:line="300" w:lineRule="auto"/></w:pPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/><w:sz w:val="22"/><w:lang w:val="ro-RO"/></w:rPr></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:after="240"/></w:pPr><w:rPr><w:b/><w:sz w:val="40"/></w:rPr></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="230" w:after="75"/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:color w:val="234F72"/><w:sz w:val="26"/></w:rPr></w:style>' +
+    '<w:style w:type="paragraph" w:styleId="Reflection"><w:name w:val="Spațiu de reflecție"/><w:basedOn w:val="Normal"/><w:pPr><w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="9AABB8"/><w:between w:val="single" w:sz="4" w:space="1" w:color="9AABB8"/></w:pBdr><w:spacing w:after="180"/></w:pPr></w:style></w:styles>';
+  return zipStore({
+    "[Content_Types].xml": '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>',
+    "_rels/.rels": '<Relationships xmlns="' + relationships + '"><Relationship Id="rId1" Type="' + office + '/officeDocument" Target="word/document.xml"/></Relationships>',
+    "word/_rels/document.xml.rels": '<Relationships xmlns="' + relationships + '"><Relationship Id="rId1" Type="' + office + '/styles" Target="styles.xml"/></Relationships>',
+    "word/styles.xml": styles,
+    "word/document.xml": '<w:document xmlns:w="' + ns + '"><w:body>' +
+      blocks.map((block, index) => wordParagraph(block, blocks[index+1]?.kind === "space")).join("") +
+      '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="960" w:right="1020" w:bottom="960" w:left="1020" w:header="480" w:footer="480" w:gutter="0"/></w:sectPr></w:body></w:document>'
+  });
+}
+function crc32(bytes) {
+  let crc = 0xffffffff;
+  for (const byte of bytes) {
+    crc ^= byte;
+    for (let bit = 0; bit < 8; bit++) crc = (crc >>> 1) ^ (0xedb88320 & -(crc & 1));
+  }
+  return (crc ^ 0xffffffff) >>> 0;
+}
+// Store UTF-8 OOXML parts in a ZIP without external dependencies.
+function zipStore(parts) {
+  const encoder = new TextEncoder();
+  const local = [], directory = [];
+  let offset = 0, size = 0;
+  for (const [path, data] of Object.entries(parts)) {
+    const name = encoder.encode(path);
+    const payload = encoder.encode(xmlHeader + data);
+    const crc = crc32(payload);
+    const entry = new DataView(new ArrayBuffer(30));
+    entry.setUint32(0, 0x04034b50, true);
+    entry.setUint16(4, 20, true);
+    entry.setUint16(12, 33, true);
+    entry.setUint32(14, crc, true);
+    entry.setUint32(18, payload.length, true);
+    entry.setUint32(22, payload.length, true);
+    entry.setUint16(26, name.length, true);
+    const index = new DataView(new ArrayBuffer(46));
+    index.setUint32(0, 0x02014b50, true);
+    index.setUint16(4, 20, true);
+    index.setUint16(6, 20, true);
+    index.setUint16(14, 33, true);
+    index.setUint32(16, crc, true);
+    index.setUint32(20, payload.length, true);
+    index.setUint32(24, payload.length, true);
+    index.setUint16(28, name.length, true);
+    index.setUint32(42, offset, true);
+    offset += 30 + name.length + payload.length;
+    size += 46 + name.length;
+    local.push(entry.buffer, name, payload);
+    directory.push(index.buffer, name);
+  }
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true);
+  end.setUint16(8, directory.length / 2, true);
+  end.setUint16(10, directory.length / 2, true);
+  end.setUint32(12, size, true);
+  end.setUint32(16, offset, true);
+  return new Blob([...local, ...directory, end.buffer], {type:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
+}
+get("word").addEventListener("click", () => {
+  const link = make("a");
+  const url = URL.createObjectURL(wordFile(currentReport));
+  link.href = url;
+  link.download = "12_De_ce_nu_face_ceea_ce_ii_cer.docx";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+});
+get("pdf").addEventListener("click", () => window.print());
+</script></body></html>
